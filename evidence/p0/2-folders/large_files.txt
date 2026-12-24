@@ -1,0 +1,12 @@
+A fresh clone of the pushed branch gets the real pictures, not pointers.
+
+$ git clone --branch phase-0 https://github.com/hektor808/KEDGE clone && cd clone && git lfs pull && git lfs ls-files --size
+cd7755b00c * evidence/p0/1-compatibility/room_linux_export.png (104 KB)
+9a408825cb * evidence/p0/1-compatibility/room_windows_export_wine.png (150 KB)
+479ded6778 * game/art/textures/temp.png (149 B)
+exit 0
+
+$ sha256sum of each file, here and in the clone
+evidence/p0/1-compatibility/room_linux_export.png cd7755b00c510ad3 cd7755b00c510ad3 same
+evidence/p0/1-compatibility/room_windows_export_wine.png 9a408825cb414c57 9a408825cb414c57 same
+game/art/textures/temp.png 479ded677810a429 479ded677810a429 same

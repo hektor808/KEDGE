@@ -1,0 +1,7 @@
+# Rebuilt by the first import
+game/.godot/
+
+# Exports
+build/
+
+__pycache__/
