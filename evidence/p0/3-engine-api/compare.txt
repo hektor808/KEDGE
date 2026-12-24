@@ -1,0 +1,50 @@
+The dump in docs/engine-api belongs to the engine we run: writing the engine's own dump over a copy changes nothing.
+
+$ cp -r docs/engine-api copy && godot --headless --doctool copy && diff -r docs/engine-api copy
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Loading docs...
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/gdscript/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/interactive_music/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/mp3/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/vorbis/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/csg/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/enet/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/android/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/ios/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/linuxbsd/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/macos/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/visionos/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/web/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/platform/windows/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/gltf/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/fbx/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/noise/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/gridmap/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/mobile_vr/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/multiplayer/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/ogg/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/openxr/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/text_server_adv/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/tilemap/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/upnp/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/theora/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/visual_shader/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/webrtc/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/websocket/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/webxr/doc_classes
+Loading docs from: /tmp/claude-0/s/840437631965/scratchpad/api_check/modules/zip/doc_classes
+Loading classes from: /tmp/claude-0/s/840437631965/scratchpad/api_check/doc/classes
+Merging docs...
+Generating new docs...
+Deleting docs cache...
+exit 0
+
+$ find docs/engine-api -name "*.xml" | wc -l
+1109
+
+$ grep -rl for the calls TECH.md relies on
+body_test_motion: docs/engine-api/doc/classes/PhysicsServer3D.xml
+intersect_ray_into: docs/engine-api/doc/classes/PhysicsDirectSpaceState3D.xml
+cast_motion_into: docs/engine-api/doc/classes/PhysicsDirectSpaceState3D.xml
+Trail3D: docs/engine-api/doc/classes/Trail3D.xml
