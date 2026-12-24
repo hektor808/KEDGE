@@ -4,6 +4,9 @@ Newest first. Every line says how to undo it. "Sketch" means `tools/sketch/haul_
 
 | Date | Choice | Reason | How to undo it |
 | --- | --- | --- | --- |
+| 2026-12-24 | Stay on Godot 4.8. The 4.7.2 fallback is not needed | FuncGodot 2025.12 and GUT 9.7.1 both work on it without a patch: ten brushes in, ten solids out, from the project and from a folder outside it, in the editor build and in both exports. Evidence: `evidence/p0/1-compatibility/` | Pin 4.7.2 between phases |
+| 2026-12-24 | Levels are built from the `.map` when they load. No scene is baked in the editor | A stranger's map and ours take the same path, so mods cannot break apart from the game. It costs load time | Bake in `game/maps/map_loader.gd`, for our maps only |
+| 2026-12-24 | GUT's editor plug-in stays switched off | On 4.8 it blocks the editor with a version dialog and calls api.github.com. The command line runner needs neither | Add it to `[editor_plugins]` in `game/project.godot` once GUT lists 4.8 |
 | 2026-12-24 | Working title KEDGE | To kedge is to move a ship by hauling on its own anchor, which is the game. No game by that name turned up in a quick store search. A French business school uses it | Rename in `game/data/` and the docs. Do it before a store page exists |
 | 2026-12-24 | Godot 4.8, with 4.7.2 as the fallback | Text scenes and command-line builds suit an agent. 4.8 adds physics queries that allocate nothing | Pin 4.7.2 between phases |
 | 2026-12-24 | Simulation fixed at 120 Hz | Strafe jumping depends on the tick: five perfect hops reach 16.6 m/s at 60 Hz, 21.3 at 120 and 24.3 at 240 | Do not. Every value in FEEL would need tuning again |
